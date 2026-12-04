@@ -9,22 +9,24 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0f2a4a;--bg2:#0f2a4a;--ground:#0f2a4a;--ink:#e8ece9;--mute:#9aa49e;--hous:#050606;--off:#222725}}
 :root[data-theme="dark"]{--bg1:#0f2a4a;--bg2:#0f2a4a;--ground:#0f2a4a;--ink:#e8ece9;--mute:#9aa49e;--hous:#050606;--off:#222725}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
-body{background:var(--bg1);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;cursor:pointer;user-select:none;-webkit-user-select:none}
-.pole{display:flex;flex-direction:column;align-items:center}
-.box{background:linear-gradient(145deg,#2a302d,var(--hous) 60%);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.08)}
-.l{width:92px;height:92px;border-radius:50%;background:var(--off);box-shadow:inset 0 6px 10px rgba(0,0,0,.6);transition:background .25s,box-shadow .25s}
+html{height:100%}
+body{min-height:100%;margin:0}
+body{background:var(--bg1);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:16px;overflow-y:auto;cursor:pointer;user-select:none;-webkit-user-select:none}
+.pole{display:flex;flex-direction:column;align-items:center;margin-top:auto;flex-shrink:0}
+#cs{margin-bottom:auto}
+.box{background:linear-gradient(145deg,#2a302d,var(--hous) 60%);border-radius:28px;padding:min(20px,2.4vh);display:flex;flex-direction:column;gap:min(16px,1.9vh);box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.08)}
+.l{width:min(92px,11vh);height:min(92px,11vh);border-radius:50%;background:var(--off);box-shadow:inset 0 6px 10px rgba(0,0,0,.6);transition:background .25s,box-shadow .25s}
 .l.on.r{background:radial-gradient(circle at 35% 30%,#ff9a9a,var(--r) 55%);box-shadow:0 0 50px var(--r)}
 .l.on.y{background:radial-gradient(circle at 35% 30%,#fff1a8,var(--y) 55%);box-shadow:0 0 50px var(--y)}
 .l.on.g{background:radial-gradient(circle at 35% 30%,#b5ffe0,var(--g) 55%);box-shadow:0 0 50px var(--g)}
-.stem{width:18px;height:90px;background:linear-gradient(90deg,#2a302d,var(--hous));border-radius:0 0 3px 3px}
+.stem{width:18px;height:min(90px,8vh);background:linear-gradient(90deg,#2a302d,var(--hous));border-radius:0 0 3px 3px}
 #t{margin:0;font-weight:600;min-height:1.4em}
 .hint{margin:0;color:var(--mute);font-size:14px}
 button{font:inherit;color:var(--ink);background:rgba(255,255,255,.18);border:1.5px solid var(--mute);border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer}
 button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#1d2421}
 button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.l{display:flex;align-items:center;justify-content:center;font:700 54px/1 system-ui,sans-serif;color:rgba(0,0,0,.6)}
-#cw{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;width:min(150px,38vw);border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.4);background:#000}
+.l{display:flex;align-items:center;justify-content:center;font:700 min(54px,6.5vh)/1 system-ui,sans-serif;color:rgba(0,0,0,.6)}
+#cw{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;width:min(84px,22vw);border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.4);background:#000}
 #cw[hidden]{display:none}
 #vd{width:100%;display:block;transform-origin:50% 50%}
 #zc{display:flex;align-items:center;gap:8px;width:min(340px,92vw)}
@@ -90,7 +92,7 @@ function initZoom(){
   hw=false;var mn=1,mx=6,stp=.1;
   try{var cp=track&&track.getCapabilities?track.getCapabilities():null;
     if(cp&&cp.zoom&&cp.zoom.max>cp.zoom.min){hw=true;mn=cp.zoom.min;mx=Math.min(cp.zoom.max,10);stp=cp.zoom.step||.1;}}catch(e){}
-  zr.min=mn;zr.max=mx;zr.step=stp;zoom=mn;dz=1;vd.style.transform='';setZoom(mn);}
+  zr.min=mn;zr.max=mx;zr.step=stp;dz=1;vd.style.transform='';setZoom(Math.max(mn,Math.min(1,mx)));}
 zr.addEventListener('input',function(){setZoom(+zr.value);});
 zm.addEventListener('click',function(e){e.stopPropagation();setZoom(zoom-Math.max(.5,(+zr.max-+zr.min)/10));});
 zp.addEventListener('click',function(e){e.stopPropagation();setZoom(zoom+Math.max(.5,(+zr.max-+zr.min)/10));});
